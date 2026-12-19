@@ -1,0 +1,89 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Create account";
+    Layout = "_AuthLayout";
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+
+<div class="se-auth-card">
+    <span class="se-eyebrow">Join the era</span>
+    <h1 class="se-auth-title">Create your account</h1>
+    <p class="se-auth-subtitle">Save your cart, track demo orders and keep your details in one place.</p>
+
+    <form asp-controller="Account" asp-action="Register" method="post" id="register-form" novalidate>
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="returnUrl" value="@returnUrl" />
+
+        <div asp-validation-summary="ModelOnly" class="se-validation-summary" role="alert" id="register-validation-summary"></div>
+
+        <div class="mb-3">
+            <label asp-for="FullName" class="form-label"></label>
+            <div class="se-input-wrap">
+                <i class="bi bi-person se-input-icon" aria-hidden="true"></i>
+                <input asp-for="FullName" class="form-control se-input-with-icon" id="register-fullname"
+                       autocomplete="name" placeholder="Alex Morgan" />
+            </div>
+            <span asp-validation-for="FullName" class="text-danger se-field-error"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <div class="se-input-wrap">
+                <i class="bi bi-envelope se-input-icon" aria-hidden="true"></i>
+                <input asp-for="Email" class="form-control se-input-with-icon" id="register-email"
+                       autocomplete="email" placeholder="you@@example.com" />
+            </div>
+            <span asp-validation-for="Email" class="text-danger se-field-error"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label"></label>
+            <div class="se-password-wrap">
+                <input asp-for="Password" class="form-control" id="register-password"
+                       autocomplete="new-password" placeholder="Create a password" />
+                <button type="button" class="se-password-toggle" data-password-target="register-password"
+                        aria-label="Show password" aria-pressed="false">
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                </button>
+            </div>
+            <span asp-validation-for="Password" class="text-danger se-field-error"></span>
+            <p class="se-field-hint">At least 8 characters with an uppercase letter, a lowercase letter and a number.</p>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ConfirmPassword" class="form-label"></label>
+            <div class="se-password-wrap">
+                <input asp-for="ConfirmPassword" class="form-control" id="register-confirmpassword"
+                       autocomplete="new-password" placeholder="Repeat your password" />
+                <button type="button" class="se-password-toggle" data-password-target="register-confirmpassword"
+                        aria-label="Show password" aria-pressed="false">
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                </button>
+            </div>
+            <span asp-validation-for="ConfirmPassword" class="text-danger se-field-error"></span>
+        </div>
+
+        <div class="mb-4">
+            <div class="form-check se-terms-check">
+                <input asp-for="AcceptTerms" class="form-check-input" id="register-terms" />
+                <label asp-for="AcceptTerms" class="form-check-label">
+                    I agree to the <a asp-controller="Home" asp-action="Privacy">terms and privacy notes</a>.
+                </label>
+            </div>
+            <span asp-validation-for="AcceptTerms" class="text-danger se-field-error"></span>
+        </div>
+
+        <button type="submit" class="btn se-btn se-btn-primary se-btn-lg w-100" id="register-submit">
+            Create account <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </button>
+    </form>
+
+    <p class="se-auth-switch">
+        Already have an account?
+        <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@returnUrl" id="go-to-login">Sign in</a>
+    </p>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,23 @@
+@model List<ShoppingEra.Web.Models.Category>
+
+@foreach (var category in Model)
+{
+    <li>
+        <a class="dropdown-item se-dropdown-link"
+           asp-controller="Products"
+           asp-action="Index"
+           asp-route-category="@category.Slug">
+            <span class="se-dropdown-icon"><i class="bi @category.Icon"></i></span>
+            <span>@category.Name</span>
+        </a>
+    </li>
+}
+<li><hr class="dropdown-divider" /></li>
+<li>
+    <a class="dropdown-item se-dropdown-link fw-semibold"
+       asp-controller="Products"
+       asp-action="Index">
+        <span class="se-dropdown-icon"><i class="bi bi-grid"></i></span>
+        <span>Browse all products</span>
+    </a>
+</li>

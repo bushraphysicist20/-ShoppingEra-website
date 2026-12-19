@@ -1,0 +1,278 @@
+﻿@model HomeViewModel
+@{
+    ViewData["Title"] = "Shop Beyond Ordinary";
+    ViewData["MetaDescription"] = "ShoppingEra is a modern demo store for audio, wearables, footwear, bags, home and accessories. Shop Beyond Ordinary.";
+    var heroProduct = Model.FeaturedProducts.FirstOrDefault();
+    var categoryImages = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+    {
+        ["audio"] = "/images/products/aurora-headphones.jpg",
+        ["wearables"] = "/images/products/nova-smartwatch.jpg",
+        ["footwear"] = "/images/products/cloudstep-sneakers.jpg",
+        ["bags"] = "/images/products/atlas-backpack.jpg",
+        ["home-living"] = "/images/products/luna-lounge-chair.jpg",
+        ["accessories"] = "/images/products/solstice-sunglasses.jpg"
+    };
+}
+
+<section class="se-hero" id="home-hero">
+    <div class="se-hero-glow se-hero-glow-one" aria-hidden="true"></div>
+    <div class="se-hero-glow se-hero-glow-two" aria-hidden="true"></div>
+    <div class="container position-relative">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="se-eyebrow">
+                    <span class="se-eyebrow-dot" aria-hidden="true"></span>
+                    New season 2026 edit
+                </span>
+                <h1 class="se-hero-title">
+                    Shop <span class="se-text-gradient">Beyond</span><br />
+                    Ordinary.
+                </h1>
+                <p class="se-hero-copy">
+                    Considered essentials, standout finds and everyday upgrades — all in one
+                    calm, carefully curated place. Free delivery on orders over $75.
+                </p>
+                <div class="se-hero-actions">
+                    <a class="btn se-btn se-btn-primary se-btn-lg" asp-controller="Products" asp-action="Index" id="hero-shop-btn">
+                        Shop the collection <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+                    <a class="btn se-btn se-btn-ghost se-btn-lg" href="#categories">
+                        Explore categories
+                    </a>
+                </div>
+                <dl class="se-hero-stats">
+                    <div>
+                        <dt>@Model.ProductCount</dt>
+                        <dd>Curated products</dd>
+                    </div>
+                    <div>
+                        <dt>@Model.Categories.Count</dt>
+                        <dd>Categories</dd>
+                    </div>
+                    <div>
+                        <dt>@Model.AverageRating.ToString("0.0")<span>/5</span></dt>
+                        <dd>Average rating</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="se-hero-visual">
+                    <div class="se-hero-image-wrap">
+                        <img src="~/images/hero/hero-audio.jpg" alt="Aurora wireless headphones" />
+                        <span class="se-hero-image-label">Editor's pick</span>
+                    </div>
+
+                    <div class="se-float-card se-float-rating">
+                        <div class="se-stars" aria-label="Rated @Model.AverageRating.ToString("0.0") out of 5">
+                            <i class="bi bi-star-fill" aria-hidden="true"></i>
+                            <i class="bi bi-star-fill" aria-hidden="true"></i>
+                            <i class="bi bi-star-fill" aria-hidden="true"></i>
+                            <i class="bi bi-star-fill" aria-hidden="true"></i>
+                            <i class="bi bi-star-fill" aria-hidden="true"></i>
+                        </div>
+                        <strong>@Model.AverageRating.ToString("0.0") / 5</strong>
+                        <span>Across the demo catalogue</span>
+                    </div>
+
+                    <div class="se-float-card se-float-shipping">
+                        <span class="se-float-icon"><i class="bi bi-truck" aria-hidden="true"></i></span>
+                        <div>
+                            <strong>Free delivery</strong>
+                            <span>On orders over $75</span>
+                        </div>
+                    </div>
+
+                    @if (heroProduct is not null)
+                    {
+                        <a class="se-float-card se-float-product" asp-controller="Products" asp-action="Details" asp-route-id="@heroProduct.Id">
+                            <img src="@heroProduct.ImageUrl" alt="" />
+                            <div>
+                                <span>@heroProduct.Category?.Name</span>
+                                <strong>@heroProduct.Name</strong>
+                                <span class="se-float-price">$@heroProduct.Price.ToString("0.00")</span>
+                            </div>
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="se-trust-wrap">
+    <div class="container">
+        <div class="se-trust-strip">
+            <div class="se-trust-item">
+                <span class="se-trust-icon"><i class="bi bi-truck" aria-hidden="true"></i></span>
+                <div><strong>Free shipping</strong><span>On orders over $75</span></div>
+            </div>
+            <div class="se-trust-item">
+                <span class="se-trust-icon"><i class="bi bi-shield-check" aria-hidden="true"></i></span>
+                <div><strong>Secure account</strong><span>Your details stay local</span></div>
+            </div>
+            <div class="se-trust-item">
+                <span class="se-trust-icon"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></span>
+                <div><strong>30-day returns</strong><span>Simple, no-fuss policy</span></div>
+            </div>
+            <div class="se-trust-item">
+                <span class="se-trust-icon"><i class="bi bi-headset" aria-hidden="true"></i></span>
+                <div><strong>Real support</strong><span>Here Monday to Friday</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="se-section" id="categories">
+    <div class="container">
+        <div class="se-section-head">
+            <div>
+                <span class="se-eyebrow">Browse the edit</span>
+                <h2 class="se-section-title">Shop by category</h2>
+            </div>
+            <a class="se-text-link" asp-controller="Products" asp-action="Index">
+                View all products <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+        </div>
+
+        <div class="row g-3">
+            @foreach (var category in Model.Categories)
+            {
+                var count = Model.CategoryProductCounts.GetValueOrDefault(category.Id);
+                <div class="col-6 col-md-4 col-xl-2">
+                    <a class="se-category-card" asp-controller="Products" asp-action="Index"
+                       asp-route-category="@category.Slug" id="category-card-@category.Slug">
+                        <span class="se-category-media" aria-hidden="true">
+                            <img src="@categoryImages.GetValueOrDefault(category.Slug, "/images/products/aurora-headphones.jpg")"
+                                 alt="" loading="lazy" />
+                        </span>
+                        <span class="se-category-content">
+                            <span class="se-category-icon"><i class="bi @category.Icon" aria-hidden="true"></i></span>
+                            <span class="se-category-name">@category.Name</span>
+                            <span class="se-category-count">@count item@(count == 1 ? "" : "s")</span>
+                        </span>
+                        <span class="se-category-arrow"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="se-section se-section-soft" id="featured-products">
+    <div class="container">
+        <div class="se-section-head">
+            <div>
+                <span class="se-eyebrow">The shortlist</span>
+                <h2 class="se-section-title">Featured products</h2>
+                <p class="se-section-copy">The pieces our team keeps coming back to.</p>
+            </div>
+            <a class="se-text-link" asp-controller="Products" asp-action="Index">
+                Shop all <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var product in Model.FeaturedProducts)
+            {
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <partial name="_ProductCard" model="product" />
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="se-section">
+    <div class="container">
+        <div class="se-promo">
+            <div class="row g-0 align-items-center">
+                <div class="col-lg-6">
+                    <div class="se-promo-content">
+                        <span class="se-eyebrow se-eyebrow-light">Just landed</span>
+                        <h2>The new everyday.</h2>
+                        <p>
+                            Fresh drops across audio, home and accessories — designed to make
+                            ordinary moments feel a little more considered.
+                        </p>
+                        <a class="btn se-btn se-btn-light se-btn-lg" asp-controller="Products" asp-action="Index" asp-route-sort="newest">
+                            Shop new arrivals <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                        </a>
+                        <span class="se-promo-note">New pieces added every week.</span>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="se-promo-media">
+                        <img src="~/images/hero/autumn-edit.jpg" alt="A shopper carrying shopping bags" loading="lazy" />
+                        <span class="se-promo-tag"><i class="bi bi-stars" aria-hidden="true"></i> The 2026 edit</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="se-section se-section-soft">
+    <div class="container">
+        <div class="se-section-head se-section-head-center">
+            <div>
+                <span class="se-eyebrow">The word on the street</span>
+                <h2 class="se-section-title">Loved by our shoppers</h2>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <figure class="se-quote-card">
+                    <div class="se-stars" aria-label="5 out of 5 stars">
+                        <i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i>
+                    </div>
+                    <blockquote>“The checkout was quick, the packaging was thoughtful, and the headphones sound incredible.”</blockquote>
+                    <figcaption>
+                        <span class="se-quote-avatar">MR</span>
+                        <span><strong>Maya R.</strong><small>Verified buyer</small></span>
+                    </figcaption>
+                </figure>
+            </div>
+            <div class="col-md-4">
+                <figure class="se-quote-card">
+                    <div class="se-stars" aria-label="5 out of 5 stars">
+                        <i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i>
+                    </div>
+                    <blockquote>“I found exactly what I needed in under five minutes. The category filters are genuinely useful.”</blockquote>
+                    <figcaption>
+                        <span class="se-quote-avatar">DK</span>
+                        <span><strong>Daniel K.</strong><small>Verified buyer</small></span>
+                    </figcaption>
+                </figure>
+            </div>
+            <div class="col-md-4">
+                <figure class="se-quote-card">
+                    <div class="se-stars" aria-label="5 out of 5 stars">
+                        <i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i><i class="bi bi-star-fill" aria-hidden="true"></i>
+                    </div>
+                    <blockquote>“A clean, calm shopping experience. My order arrived sooner than expected.”</blockquote>
+                    <figcaption>
+                        <span class="se-quote-avatar">PS</span>
+                        <span><strong>Priya S.</strong><small>Verified buyer</small></span>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="se-section">
+    <div class="container">
+        <div class="se-cta-band">
+            <div>
+                <span class="se-eyebrow se-eyebrow-light">Ready when you are</span>
+                <h2>Find your next favourite thing.</h2>
+            </div>
+            <a class="btn se-btn se-btn-light se-btn-lg" asp-controller="Products" asp-action="Index">
+                Start shopping <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+

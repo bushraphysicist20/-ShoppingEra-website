@@ -1,0 +1,55 @@
+@model Product
+
+<article class="se-product-card h-100" id="product-card-@Model.Id">
+    <a class="se-product-media" asp-controller="Products" asp-action="Details" asp-route-id="@Model.Id"
+       aria-label="View @Model.Name">
+        <img src="@Model.ImageUrl" alt="@Model.Name" loading="lazy" />
+        <div class="se-product-badges">
+            @if (Model.IsNew)
+            {
+                <span class="se-badge se-badge-new">New</span>
+            }
+            @if (Model.IsOnSale)
+            {
+                <span class="se-badge se-badge-sale">-@Model.DiscountPercent%</span>
+            }
+            @if (!Model.InStock)
+            {
+                <span class="se-badge se-badge-muted">Sold out</span>
+            }
+        </div>
+    </a>
+
+    <div class="se-product-body">
+        <span class="se-product-category">@Model.Category?.Name</span>
+        <h3 class="se-product-title">
+            <a asp-controller="Products" asp-action="Details" asp-route-id="@Model.Id">@Model.Name</a>
+        </h3>
+        <div class="se-product-rating" aria-label="Rated @Model.Rating out of 5 from @Model.ReviewCount reviews">
+            <i class="bi bi-star-fill" aria-hidden="true"></i>
+            <span class="se-rating-value">@Model.Rating.ToString("0.0")</span>
+            <span class="se-rating-count">(@Model.ReviewCount)</span>
+        </div>
+
+        <div class="se-product-footer">
+            <div class="se-price-wrap">
+                <span class="se-price">$@Model.Price.ToString("0.00")</span>
+                @if (Model.IsOnSale)
+                {
+                    <span class="se-price-compare">$@Model.CompareAtPrice!.Value.ToString("0.00")</span>
+                }
+            </div>
+
+            <form asp-controller="Cart" asp-action="Add" method="post" class="se-quick-add">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="productId" value="@Model.Id" />
+                <input type="hidden" name="quantity" value="1" />
+                <input type="hidden" name="returnUrl" value="@Context.Request.Path@Context.Request.QueryString" />
+                <button type="submit" class="se-quick-add-btn" id="add-to-cart-@Model.Id"
+                        aria-label="Add @Model.Name to cart" @(Model.InStock ? "" : "disabled")>
+                    <i class="bi @(Model.InStock ? "bi-bag-plus" : "bi-slash-circle")" aria-hidden="true"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</article>

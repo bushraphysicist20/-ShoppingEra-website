@@ -1,0 +1,84 @@
+﻿@{
+    ViewData["Title"] = "Privacy & demo data";
+}
+
+<section class="se-page-head se-page-head-sm">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb se-breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Privacy</li>
+            </ol>
+        </nav>
+        <span class="se-eyebrow">The small print</span>
+        <h1 class="se-page-title">Privacy &amp; demo data</h1>
+        <p class="se-page-copy">ShoppingEra is a portfolio and QA practice project. Here is exactly what that means.</p>
+    </div>
+</section>
+
+<section class="se-section pt-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="se-legal">
+                    <h2>About this demo</h2>
+                    <p>
+                        ShoppingEra is a demonstration e-commerce application built with ASP.NET Core MVC, C# and SQLite.
+                        It is designed to look and behave like a real storefront so that manual testers and automation
+                        engineers can practise realistic scenarios.
+                    </p>
+
+                    <h2>What is stored</h2>
+                    <p>
+                        Account details (name, email and optional phone number), password hashes and cart contents are
+                        stored in a local SQLite database file. Passwords are salted and hashed with PBKDF2-SHA256;
+                        the original password cannot be read from the database.
+                    </p>
+                    <p>
+                        The application uses an HTTP-only authentication cookie and a long-lived cart cookie. These are
+                        required for sign-in and for keeping a guest cart between visits.
+                    </p>
+
+                    <h2>No payments</h2>
+                    <p>
+                        This simplified demo ends at the shopping cart. No card details are requested, no payment
+                        provider is contacted and no physical goods are shipped. Product names, descriptions, prices,
+                        reviews and testimonials are fictional sample content.
+                    </p>
+
+                    <h2>Third-party content</h2>
+                    <p>
+                        Product photography is sourced from Unsplash and used under the Unsplash licence. All product
+                        names, descriptions, prices, reviews and testimonials are fictional sample content.
+                    </p>
+
+                    <h2>Removing your data</h2>
+                    <p>
+                        Because everything is stored locally, deleting the <code>App_Data/shoppingera.db</code> file resets
+                        the application to its original seeded state. You can also register a new account at any time.
+                    </p>
+
+                    <h2>Questions</h2>
+                    <p>
+                        Contact the demo support inbox at
+                        <a href="mailto:support@@shoppingera.demo">support@@shoppingera.demo</a>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="se-legal-side">
+                    <span class="se-legal-icon"><i class="bi bi-shield-check" aria-hidden="true"></i></span>
+                    <h2>Built with safety in mind</h2>
+                    <ul class="se-dash-list">
+                        <li><i class="bi bi-check2" aria-hidden="true"></i> PBKDF2-SHA256 password hashing</li>
+                        <li><i class="bi bi-check2" aria-hidden="true"></i> Anti-forgery tokens on every form</li>
+                        <li><i class="bi bi-check2" aria-hidden="true"></i> Server-side validation</li>
+                        <li><i class="bi bi-check2" aria-hidden="true"></i> HTTP-only authentication cookie</li>
+                        <li><i class="bi bi-check2" aria-hidden="true"></i> Owner checks on carts</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

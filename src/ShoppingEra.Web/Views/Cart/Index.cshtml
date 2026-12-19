@@ -1,0 +1,183 @@
+@model CartSummary
+@{
+    ViewData["Title"] = "Your cart";
+    var freeShippingProgress = Model.QualifiesForFreeShipping
+        ? 100
+        : (int)Math.Round((double)Model.Subtotal / (double)CartService.FreeShippingThreshold * 100);
+}
+
+<section class="se-page-head se-page-head-sm">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb se-breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Cart</li>
+            </ol>
+        </nav>
+        <div class="se-page-head-row">
+            <div>
+                <span class="se-eyebrow">Your selection</span>
+                <h1 class="se-page-title">Your cart</h1>
+                <p class="se-page-copy">
+                    @if (Model.ItemCount == 0)
+                    {
+                        <span>Nothing here yet — let's find something good.</span>
+                    }
+                    else
+                    {
+                        <span>@Model.ItemCount item@(Model.ItemCount == 1 ? "" : "s") ready for checkout.</span>
+                    }
+                </p>
+            </div>
+            @if (Model.Items.Count > 0)
+            {
+                <span class="se-result-count">
+                    <strong>@Model.ItemCount</strong>
+                    <span>item@(Model.ItemCount == 1 ? "" : "s")</span>
+                </span>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="se-section pt-4">
+    <div class="container">
+        @if (Model.Items.Count == 0)
+        {
+            <div class="se-empty-state se-empty-cart" id="empty-cart">
+                <span class="se-empty-icon"><i class="bi bi-bag" aria-hidden="true"></i></span>
+                <h2>Your cart is feeling light</h2>
+                <p>Browse the collection and add something you'll love. Your cart will be waiting here.</p>
+                <a class="btn se-btn se-btn-primary se-btn-lg" asp-controller="Products" asp-action="Index" id="continue-shopping-empty">
+                    Start shopping <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="row g-4 g-xl-5">
+                <div class="col-lg-8">
+                    <div class="se-cart-list">
+                        <div class="se-cart-list-head d-none d-md-grid">
+                            <span>Product</span>
+                            <span>Price</span>
+                            <span>Quantity</span>
+                            <span class="text-end">Total</span>
+                        </div>
+
+                        @foreach (var item in Model.Items)
+                        {
+                            var maxQuantity = Math.Min(item.Product?.Stock ?? 1, 10);
+                            <div class="se-cart-item" id="cart-item-@item.Id">
+                                <a class="se-cart-media" asp-controller="Products" asp-action="Details" asp-route-id="@item.ProductId">
+                                    <img src="@item.Product?.ImageUrl" alt="@item.Product?.Name" loading="lazy" />
+                                </a>
+
+                                <div class="se-cart-info">
+                                    <span class="se-product-category">@item.Product?.Category?.Name</span>
+                                    <h2 class="se-cart-title">
+                                        <a asp-controller="Products" asp-action="Details" asp-route-id="@item.ProductId">@item.Product?.Name</a>
+                                    </h2>
+                                    <span class="se-cart-unit">$@((item.Product?.Price ?? 0).ToString("0.00")) each</span>
+                                    <span class="se-cart-mobile-total">Line total: <strong>$@item.LineTotal.ToString("0.00")</strong></span>
+                                </div>
+
+                                <div class="se-cart-price d-none d-md-block">
+                                    $@((item.Product?.Price ?? 0).ToString("0.00"))
+                                </div>
+
+                                <div class="se-cart-qty">
+                                    <form asp-controller="Cart" asp-action="UpdateQuantity" method="post" class="se-update-form" id="update-form-@item.Id">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <div class="se-qty-stepper se-qty-sm">
+                                            <button type="button" class="se-qty-btn" data-qty-step="-1" data-qty-target="quantity-@item.Id"
+                                                    aria-label="Decrease quantity of @item.Product?.Name">&minus;</button>
+                                            <input class="se-qty-input" type="number" id="quantity-@item.Id" name="quantity"
+                                                   value="@item.Quantity" min="1" max="@maxQuantity" aria-label="Quantity for @item.Product?.Name" />
+                                            <button type="button" class="se-qty-btn" data-qty-step="1" data-qty-target="quantity-@item.Id"
+                                                    aria-label="Increase quantity of @item.Product?.Name">+</button>
+                                        </div>
+                                        <button type="submit" class="se-update-btn" id="update-cart-@item.Id">Update</button>
+                                    </form>
+
+                                    <form asp-controller="Cart" asp-action="Remove" method="post" class="se-remove-form">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <button type="submit" class="se-remove-btn" id="remove-item-@item.Id">
+                                            <i class="bi bi-trash3" aria-hidden="true"></i> Remove
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <div class="se-cart-line-total d-none d-md-block" id="line-total-@item.Id">
+                                    $@item.LineTotal.ToString("0.00")
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="se-cart-actions">
+                        <a class="se-text-link" asp-controller="Products" asp-action="Index">
+                            <i class="bi bi-arrow-left" aria-hidden="true"></i> Continue shopping
+                        </a>
+                        <form asp-controller="Cart" asp-action="Clear" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="se-link-button" id="clear-cart-btn"
+                                    onclick="return confirm('Remove all items from your cart?');">
+                                Clear cart
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="se-summary-card">
+                        <h2 class="se-summary-title">Order summary</h2>
+
+                        <div class="se-summary-row">
+                            <span>Subtotal</span>
+                            <span id="cart-subtotal">$@Model.Subtotal.ToString("0.00")</span>
+                        </div>
+                        <div class="se-summary-row">
+                            <span>Shipping</span>
+                            <span id="cart-shipping">@(Model.Shipping == 0 ? "Free" : $"${Model.Shipping:0.00}")</span>
+                        </div>
+
+                        <div class="se-shipping-progress">
+                            @if (Model.QualifiesForFreeShipping)
+                            {
+                                <p><i class="bi bi-check2-circle" aria-hidden="true"></i> You've unlocked free delivery.</p>
+                            }
+                            else
+                            {
+                                <p>Add <strong>$@Model.AmountToFreeShipping.ToString("0.00")</strong> more for free delivery.</p>
+                            }
+                            <div class="progress se-progress" role="progressbar" aria-label="Free shipping progress"
+                                 aria-valuenow="@freeShippingProgress" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar" style="width: @freeShippingProgress%"></div>
+                            </div>
+                        </div>
+
+                        <hr class="se-summary-divider" />
+
+                        <div class="se-summary-row se-summary-total">
+                            <span>Total</span>
+                            <span id="cart-total">$@Model.Total.ToString("0.00")</span>
+                        </div>
+                        <p class="se-summary-note">Including shipping. This is a demo cart - no payment will be taken.</p>
+
+                        <a class="btn se-btn se-btn-primary se-btn-lg w-100" asp-controller="Products" asp-action="Index" id="continue-shopping-btn">
+                            Continue shopping <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                        </a>
+
+                        <div class="se-summary-badges">
+                            <span><i class="bi bi-shield-check" aria-hidden="true"></i> Secure demo</span>
+                            <span><i class="bi bi-arrow-repeat" aria-hidden="true"></i> 30-day returns</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>

@@ -1,0 +1,70 @@
+@{
+    var pageTitle = ViewData["Title"] as string;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Sign in to ShoppingEra, the demo store built for QA practice." />
+    <meta name="theme-color" content="#0b1220" />
+    <title>@(string.IsNullOrWhiteSpace(pageTitle) ? "Account - ShoppingEra" : $"{pageTitle} - ShoppingEra")</title>
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
+    <link rel="preload" href="~/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="se-auth-body">
+    <main class="se-auth-shell">
+        <aside class="se-auth-aside">
+            <div class="se-auth-aside-inner">
+                <partial name="_Logo" />
+                <div class="se-auth-copy">
+                    <span class="se-eyebrow se-eyebrow-light">Shop Beyond Ordinary</span>
+                    <h1>Everyday essentials,<br />chosen with care.</h1>
+                    <p>Join ShoppingEra to save your cart and keep your account details in one place.</p>
+                </div>
+                <ul class="se-auth-benefits">
+                    <li><i class="bi bi-check2-circle" aria-hidden="true"></i> Secure PBKDF2 password hashing</li>
+                    <li><i class="bi bi-check2-circle" aria-hidden="true"></i> Guest carts merge automatically at sign-in</li>
+                    <li><i class="bi bi-check2-circle" aria-hidden="true"></i> Simple account and cart management</li>
+                </ul>
+                <blockquote class="se-auth-quote">
+                    <p>"A calm, considered storefront - exactly how online shopping should feel."</p>
+                    <footer>Sample customer - Portland, OR</footer>
+                </blockquote>
+            </div>
+            <div class="se-auth-orbit se-auth-orbit-one" aria-hidden="true"></div>
+            <div class="se-auth-orbit se-auth-orbit-two" aria-hidden="true"></div>
+        </aside>
+
+        <section class="se-auth-main">
+            <div class="se-auth-topbar">
+                <div class="se-auth-mobile-brand d-lg-none">
+                    <partial name="_Logo" />
+                </div>
+                <a asp-controller="Home" asp-action="Index"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to store</a>
+                <span>Demo store - no real payments</span>
+            </div>
+
+            <div class="se-auth-content">
+                <div class="container se-alerts px-0">
+                    <partial name="_Alerts" />
+                </div>
+                @RenderBody()
+            </div>
+
+            <p class="se-auth-footnote">
+                By continuing you agree to this demo application's
+                <a asp-controller="Home" asp-action="Privacy">privacy notes</a>.
+            </p>
+        </section>
+    </main>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,187 @@
+﻿@inject ICartService CartService
+@{
+    var cartCount = await CartService.GetItemCountAsync();
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? string.Empty;
+    var displayName = User.Identity?.Name ?? "Guest";
+    var nameParts = displayName.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+    var initials = string.Concat(nameParts.Take(2).Select(p => char.ToUpperInvariant(p[0])));
+    var pageTitle = ViewData["Title"] as string;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="@(ViewData["MetaDescription"] ?? "ShoppingEra is a modern demo store for everyday essentials. Shop audio, wearables, footwear, bags, home and accessories.")" />
+    <meta name="theme-color" content="#4f46e5" />
+    <title>@(string.IsNullOrWhiteSpace(pageTitle) ? "ShoppingEra — Shop Beyond Ordinary" : $"{pageTitle} — ShoppingEra")</title>
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
+    <link rel="preload" href="~/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="se-body">
+    <a class="se-skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="se-header">
+        <div class="se-topbar">
+            <div class="container se-topbar-inner">
+                <span class="se-topbar-item">
+                    <i class="bi bi-truck" aria-hidden="true"></i>
+                    Free delivery on orders over $75
+                </span>
+                <div class="se-topbar-links d-none d-md-flex">
+                    <span class="se-topbar-item"><i class="bi bi-shield-check" aria-hidden="true"></i> Demo store — no real payments</span>
+                    <a class="se-topbar-item" href="mailto:support@@shoppingera.demo">
+                        <i class="bi bi-life-preserver" aria-hidden="true"></i> support@@shoppingera.demo
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <nav class="navbar navbar-expand-lg se-navbar" aria-label="Main navigation">
+            <div class="container se-nav-inner">
+                <partial name="_Logo" />
+
+                <div class="d-flex align-items-center gap-1 order-lg-3 ms-auto ms-lg-0">
+                    <a class="se-icon-btn" asp-controller="Cart" asp-action="Index" id="cart-link" aria-label="Shopping cart">
+                        <i class="bi bi-bag" aria-hidden="true"></i>
+                        <span class="se-cart-badge @(cartCount == 0 ? "is-empty" : "")" id="cart-count" data-count="@cartCount">@cartCount</span>
+                    </a>
+                    <button class="navbar-toggler se-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                            aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <i class="bi bi-list" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div class="collapse navbar-collapse se-nav-collapse order-lg-2" id="mainNav">
+                    <ul class="navbar-nav se-nav-links">
+                        <li class="nav-item">
+                            <a class="nav-link @(controller == "Home" ? "active" : "")" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(controller == "Products" && string.IsNullOrEmpty(Context.Request.Query["category"]) ? "active" : "")"
+                               asp-controller="Products" asp-action="Index">Shop all</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" id="categories-menu">
+                                Categories
+                            </a>
+                            <ul class="dropdown-menu se-dropdown" aria-labelledby="categories-menu">
+                                @await Component.InvokeAsync("CategoryNav")
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <form class="se-search ms-lg-auto" asp-controller="Products" asp-action="Index" method="get" role="search" id="nav-search-form">
+                        <i class="bi bi-search se-search-icon" aria-hidden="true"></i>
+                        <input class="form-control se-search-input" type="search" name="q" id="search-input"
+                               value="@Context.Request.Query["q"]" placeholder="Search products, categories…"
+                               aria-label="Search products" autocomplete="off" />
+                        <button class="se-search-btn" type="submit" aria-label="Search">
+                            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                        </button>
+                    </form>
+
+                    <div class="se-account-actions">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <span class="se-account-chip" title="Signed in as @displayName">
+                                <span class="se-avatar" aria-hidden="true">@initials</span>
+                                <span class="se-account-name d-none d-lg-inline">@nameParts.FirstOrDefault()</span>
+                            </span>
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="se-header-logout">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="se-icon-btn se-logout-btn" id="header-logout-btn"
+                                        aria-label="Sign out of ShoppingEra" title="Sign out">
+                                    <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a class="btn se-btn se-btn-ghost se-btn-sm" asp-controller="Account" asp-action="Login" id="nav-login-link">
+                                <i class="bi bi-person" aria-hidden="true"></i> Sign in
+                            </a>
+                            <a class="btn se-btn se-btn-primary se-btn-sm" asp-controller="Account" asp-action="Register" id="nav-signup-link">
+                                <i class="bi bi-person-plus" aria-hidden="true"></i> Sign up
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <div class="container se-alerts">
+            <partial name="_Alerts" />
+        </div>
+        @RenderBody()
+    </main>
+
+    <footer class="se-footer">
+        <div class="container">
+            <div class="row g-4 se-footer-main">
+                <div class="col-lg-4">
+                    <partial name="_Logo" />
+                    <p class="se-footer-blurb">
+                        Thoughtfully chosen essentials for the everyday and the extraordinary.
+                        A complete demo store built for quality assurance practice.
+                    </p>
+                    <span class="se-demo-pill"><i class="bi bi-info-circle" aria-hidden="true"></i> Demo store</span>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h3 class="se-footer-title">Shop</h3>
+                    <ul class="se-footer-links">
+                        <li><a asp-controller="Products" asp-action="Index">All products</a></li>
+                        @await Component.InvokeAsync("CategoryNav", new { viewName = "Footer" })
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h3 class="se-footer-title">Account</h3>
+                    <ul class="se-footer-links">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li><span class="se-footer-signedin">Signed in as @displayName</span></li>
+                            <li>
+                                <form asp-controller="Account" asp-action="Logout" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <button class="se-link-button" type="submit" id="footer-logout-btn">Sign out</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li><a asp-controller="Account" asp-action="Login">Sign in</a></li>
+                            <li><a asp-controller="Account" asp-action="Register">Create an account</a></li>
+                            <li><a asp-controller="Cart" asp-action="Index">Your cart</a></li>
+                        }
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h3 class="se-footer-title">Support</h3>
+                    <ul class="se-footer-links">
+                        <li><a href="mailto:support@@shoppingera.demo">support@@shoppingera.demo</a></li>
+                        <li><a asp-controller="Home" asp-action="Privacy">Privacy &amp; demo data</a></li>
+                        <li><span>Mon–Fri, 9:00–18:00</span></li>
+                    </ul>
+                    <p class="se-footer-note">
+                        This project is for demonstration and QA testing. No payments are processed and no real orders are fulfilled.
+                    </p>
+                </div>
+            </div>
+            <div class="se-footer-bottom">
+                <span>&copy; @DateTime.UtcNow.Year ShoppingEra. All rights reserved.</span>
+                <span>Shop Beyond Ordinary</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,74 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Sign in";
+    Layout = "_AuthLayout";
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+
+<div class="se-auth-card">
+    <span class="se-eyebrow">Welcome back</span>
+    <h1 class="se-auth-title">Sign in to ShoppingEra</h1>
+    <p class="se-auth-subtitle">Your cart, orders and saved details are right where you left them.</p>
+
+    <form asp-controller="Account" asp-action="Login" method="post" id="login-form" novalidate>
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="returnUrl" value="@returnUrl" />
+
+        <div asp-validation-summary="ModelOnly" class="se-validation-summary" role="alert" id="login-validation-summary"></div>
+
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <div class="se-input-wrap">
+                <i class="bi bi-envelope se-input-icon" aria-hidden="true"></i>
+                <input asp-for="Email" class="form-control se-input-with-icon" id="login-email"
+                       autocomplete="email" placeholder="you@@example.com" />
+            </div>
+            <span asp-validation-for="Email" class="text-danger se-field-error"></span>
+        </div>
+
+        <div class="mb-2">
+            <label asp-for="Password" class="form-label"></label>
+            <div class="se-password-wrap">
+                <input asp-for="Password" class="form-control" id="login-password"
+                       autocomplete="current-password" placeholder="Enter your password" />
+                <button type="button" class="se-password-toggle" data-password-target="login-password"
+                        aria-label="Show password" aria-pressed="false">
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                </button>
+            </div>
+            <span asp-validation-for="Password" class="text-danger se-field-error"></span>
+        </div>
+
+        <div class="se-auth-row">
+            <div class="form-check">
+                <input asp-for="RememberMe" class="form-check-input" id="login-remember" />
+                <label asp-for="RememberMe" class="form-check-label"></label>
+            </div>
+            <a href="mailto:support@@shoppingera.demo?subject=Password%20help">Password help</a>
+        </div>
+
+        <button type="submit" class="btn se-btn se-btn-primary se-btn-lg w-100" id="login-submit">
+            Sign in <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </button>
+    </form>
+
+    <div class="se-demo-account">
+        <div class="se-demo-account-head">
+            <span><i class="bi bi-key" aria-hidden="true"></i> Demo account</span>
+            <button type="button" class="se-demo-fill" id="use-demo-account"
+                    data-demo-email="demo@@shoppingera.com" data-demo-password="Demo@@123">
+                Use demo account
+            </button>
+        </div>
+        <p><code>demo@@shoppingera.com</code><span>/</span><code>Demo@@123</code></p>
+    </div>
+
+    <p class="se-auth-switch">
+        New to ShoppingEra?
+        <a asp-controller="Account" asp-action="Register" asp-route-returnUrl="@returnUrl" id="go-to-register">Create an account</a>
+    </p>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

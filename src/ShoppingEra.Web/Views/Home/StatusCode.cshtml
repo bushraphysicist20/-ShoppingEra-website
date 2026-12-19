@@ -1,0 +1,31 @@
+@{
+    var statusCode = ViewData["StatusCode"] is int value ? value : 404;
+    ViewData["Title"] = statusCode == 404 ? "Page not found" : "Something went wrong";
+    var isNotFound = statusCode == 404;
+}
+
+<section class="se-section se-status-page">
+    <div class="container">
+        <div class="se-status-card" id="status-code">
+            <span class="se-status-code">@statusCode</span>
+            <span class="se-empty-icon">
+                <i class="bi @(isNotFound ? "bi-compass" : "bi-exclamation-triangle")" aria-hidden="true"></i>
+            </span>
+            <h1>@(isNotFound ? "This page has wandered off." : "Something went wrong.")</h1>
+            <p>
+                @if (isNotFound)
+                {
+                    <span>The page you're looking for doesn't exist, or it may have moved. Let's get you back to something good.</span>
+                }
+                else
+                {
+                    <span>We hit an unexpected problem. Please try again, or head back to the store.</span>
+                }
+            </p>
+            <div class="se-status-actions">
+                <a class="btn se-btn se-btn-primary" asp-controller="Home" asp-action="Index">Back to home</a>
+                <a class="btn se-btn se-btn-ghost" asp-controller="Products" asp-action="Index">Browse products</a>
+            </div>
+        </div>
+    </div>
+</section>

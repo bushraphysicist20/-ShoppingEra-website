@@ -1,0 +1,17 @@
+@if (TempData["Success"] is string successMessage)
+{
+    <div class="alert se-alert se-alert-success alert-dismissible fade show" role="status" id="alert-success">
+        <span class="se-alert-icon"><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
+        <span>@successMessage</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (TempData["Error"] is string errorMessage)
+{
+    <div class="alert se-alert se-alert-danger alert-dismissible fade show" role="alert" id="alert-error">
+        <span class="se-alert-icon"><i class="bi bi-exclamation-circle" aria-hidden="true"></i></span>
+        <span>@errorMessage</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}

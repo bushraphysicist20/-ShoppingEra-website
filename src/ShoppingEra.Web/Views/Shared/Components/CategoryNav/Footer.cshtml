@@ -1,0 +1,10 @@
+@model List<ShoppingEra.Web.Models.Category>
+
+@foreach (var category in Model)
+{
+    <li>
+        <a asp-controller="Products"
+           asp-action="Index"
+           asp-route-category="@category.Slug">@category.Name</a>
+    </li>
+}

@@ -1,0 +1,14 @@
+@{
+    ViewData["Title"] = "Access denied";
+    Layout = "_AuthLayout";
+}
+
+<div class="se-auth-card se-auth-card-centered">
+    <span class="se-empty-icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+    <h1 class="se-auth-title">Access denied</h1>
+    <p class="se-auth-subtitle">You don't have permission to view that page. Try signing in with a different account.</p>
+    <div class="d-grid gap-2">
+        <a class="btn se-btn se-btn-primary" asp-controller="Account" asp-action="Login">Sign in</a>
+        <a class="btn se-btn se-btn-ghost" asp-controller="Home" asp-action="Index">Back to store</a>
+    </div>
+</div>

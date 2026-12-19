@@ -1,0 +1,25 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<section class="se-section se-status-page">
+    <div class="container">
+        <div class="se-status-card">
+            <span class="se-status-code">Oops</span>
+            <span class="se-empty-icon"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
+            <h1>Something went wrong.</h1>
+            <p>An unexpected error occurred while processing your request. Please try again.</p>
+
+            @if (Model.ShowRequestId)
+            {
+                <p class="se-request-id"><strong>Request ID:</strong> <code>@Model.RequestId</code></p>
+            }
+
+            <div class="se-status-actions">
+                <a class="btn se-btn se-btn-primary" asp-controller="Home" asp-action="Index">Back to home</a>
+                <a class="btn se-btn se-btn-ghost" asp-controller="Products" asp-action="Index">Browse products</a>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>ShoppingEra — QA Test Cases &amp; Test Report</title>
+<style>
+  @page { size: A4 landscape; margin: 1.3cm 1.5cm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Calibri, Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.45;
+    color: #1f2937;
+  }
+  h1 { font-size: 28pt; line-height: 1.1; color: #312e81; margin: 0 0 8px; }
+  h2 {
+    font-size: 15pt; color: #3730a3; margin: 22px 0 8px;
+    border-bottom: 2px solid #e0e7ff; padding-bottom: 4px;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 11.5pt; color: #4338ca; margin: 16px 0 6px; page-break-after: avoid; }
+  p { margin: 6px 0; }
+  ul, ol { margin: 6px 0 10px 20px; padding: 0; }
+  li { margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 8.5pt; }
+  th {
+    background: #eef2ff; color: #312e81; text-align: left;
+    padding: 6px 7px; border: 1px solid #c7d2fe; font-weight: 700;
+  }
+  td { padding: 5px 7px; border: 1px solid #e5e7eb; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafaff; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    background: #f1f5f9; padding: 1px 4px; border-radius: 3px; font-size: 8.5pt;
+  }
+  pre {
+    background: #0f172a; color: #e2e8f0; padding: 10px 12px;
+    border-radius: 5px; font-size: 7.8pt; line-height: 1.35;
+    white-space: pre-wrap; word-wrap: break-word;
+  }
+  .cover {
+    padding: 30px 34px 26px;
+    border: 1px solid #c7d2fe;
+    background: linear-gradient(135deg, #eef2ff 0%, #ffffff 55%, #f5f3ff 100%);
+    border-radius: 8px;
+    margin-bottom: 18px;
+  }
+  .cover-kicker {
+    font-size: 10pt; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: #6366f1; margin-bottom: 12px;
+  }
+  .cover-sub { font-size: 13pt; color: #475569; margin: 0 0 18px; }
+  .cover-table { width: 100%; font-size: 9pt; margin-top: 8px; }
+  .cover-table td { border: none; border-bottom: 1px solid #e2e8f0; padding: 5px 4px; background: transparent !important; }
+  .cover-table td:first-child { width: 22%; color: #64748b; font-weight: 600; }
+  .cover-note {
+    margin-top: 16px; padding: 9px 12px; border-left: 4px solid #dc2626;
+    background: #fef2f2; color: #7f1d1d; font-size: 9pt;
+  }
+  .pass { color: #047857; font-weight: 700; }
+  .fail { color: #b91c1c; font-weight: 700; }
+  .warn { color: #b45309; font-weight: 700; }
+  .note { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 9px 12px; margin: 10px 0; }
+  .danger { background: #fef2f2; border-left: 4px solid #dc2626; padding: 9px 12px; margin: 10px 0; }
+  .success { background: #ecfdf5; border-left: 4px solid #10b981; padding: 9px 12px; margin: 10px 0; }
+  .muted { color: #64748b; }
+  .small { font-size: 8.5pt; }
+  .page-break { page-break-before: always; }
+  .no-break { page-break-inside: avoid; }
+  .kpi-grid { display: flex; gap: 10px; margin: 12px 0; }
+  .kpi {
+    flex: 1; border: 1px solid #e2e8f0; border-radius: 7px;
+    padding: 10px 12px; background: #f8fafc;
+  }
+  .kpi .num { font-size: 19pt; font-weight: 800; color: #312e81; line-height: 1; }
+  .kpi .label { font-size: 8.5pt; color: #64748b; margin-top: 4px; }
+  .tag {
+    display: inline-block; padding: 1px 6px; border-radius: 10px;
+    font-size: 7.5pt; font-weight: 700; background: #eef2ff; color: #3730a3;
+  }
+  .tag-conf { background: #fee2e2; color: #991b1b; }
+  .tag-pass { background: #d1fae5; color: #065f46; }
+  .tag-fail { background: #fee2e2; color: #991b1b; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-kicker">ShoppingEra • Shop Beyond Ordinary</div>
+  <h1>QA Test Cases &amp; Test Report</h1>
+  <p class="cover-sub">End-to-end verification of the ShoppingEra e-commerce demo</p>
+  <table class="cover-table">
+    <tr><td>Document</td><td>ShoppingEra — QA Test Cases &amp; Test Report</td></tr>
+    <tr><td>Version</td><td>1.0 (Final)</td></tr>
+    <tr><td>Date</td><td>08 November 2026</td></tr>
+    <tr><td>Prepared by</td><td>QA Engineering / Development</td></tr>
+    <tr><td>Application</td><td>ShoppingEra — ASP.NET Core MVC e-commerce demo</td></tr>
+    <tr><td>Environment</td><td>http://localhost:5080 (Development)</td></tr>
+    <tr><td>Build</td><td>Debug • net10.0 • Build succeeded (0 warnings, 0 errors)</td></tr>
+    <tr><td>Database</td><td>SQLite • <code>src/ShoppingEra.Web/App_Data/shoppingera.db</code></td></tr>
+    <tr><td>Classification</td><td>Internal — contains confidential defect details</td></tr>
+  </table>
+  <div class="cover-note">
+    <strong>Confidential:</strong> This document includes the details of one intentionally seeded defect used for QA practice.
+    Do not share the defect section with test participants until the exercise is complete.
+  </div>
+</div>
+
+<h2>1. Executive Summary</h2>
+<p>
+  ShoppingEra is a portfolio e-commerce application built with ASP.NET Core MVC, C#, Entity Framework Core and SQLite.
+  The application was built, run and tested end to end on 08 November 2026.
+</p>
+<div class="kpi-grid">
+  <div class="kpi"><div class="num">57/57</div><div class="label">Automated smoke checks passed</div></div>
+  <div class="kpi"><div class="num">75</div><div class="label">Functional test cases planned</div></div>
+  <div class="kpi"><div class="num">74</div><div class="label">Functional test cases passed</div></div>
+  <div class="kpi"><div class="num">1</div><div class="label">Known intentional defect</div></div>
+</div>
+<div class="success">
+  <strong>Result:</strong> All core user journeys work — browsing, search, category filters, sorting, pagination,
+  product details, guest cart, registration, login, logout, checkout, order confirmation, dashboard, order history,
+  profile update and error pages. The build completes with zero warnings and zero errors.
+</div>
+<p>
+  One controlled defect remains open: increasing the quantity of an item in the cart does not recalculate the cart
+  line total, subtotal or total. The defect is limited to the cart display; checkout recalculates totals correctly
+  from the product price and quantity, so the created order is charged correctly. This is the single intentionally
+  seeded defect for the QA exercise and is documented in Section 9.
+</p>
+<p><strong>Recommendation:</strong> Approved for demo and QA practice. Fix the cart-total defect before any real production use.</p>
+
+<h2>2. Application Overview</h2>
+<table>
+  <tr><th style="width:24%">Item</th><th>Details</th></tr>
+  <tr><td>Application name</td><td>ShoppingEra — “Shop Beyond Ordinary”</td></tr>
+  <tr><td>Architecture</td><td>ASP.NET Core MVC (controllers + Razor views)</td></tr>
+  <tr><td>Language / runtime</td><td>C# • .NET 10 (<code>net10.0</code>)</td></tr>
+  <tr><td>Database</td><td>SQLite via EF Core 10.0.14; schema created with <code>EnsureCreatedAsync()</code>; idempotent seed data</td></tr>
+  <tr><td>Authentication</td><td>Custom cookie authentication; PBKDF2-SHA256 password hashing (100,000 iterations)</td></tr>
+  <tr><td>Front end</td><td>Bootstrap 5, Bootstrap Icons, custom design system, Plus Jakarta Sans, local images</td></tr>
+  <tr><td>Solution file</td><td><code>ShoppingEra.slnx</code></td></tr>
+  <tr><td>Web project</td><td><code>src/ShoppingEra.Web/ShoppingEra.Web.csproj</code></td></tr>
+  <tr><td>Local URL</td><td><code>http://localhost:5080</code></td></tr>
+  <tr><td>Demo account</td><td><code>demo@shoppingera.com</code> / <code>Demo@123</code></td></tr>
+  <tr><td>Shipping rule</td><td>Free over $75.00; otherwise $6.99</td></tr>
+  <tr><td>Seed catalogue</td><td>6 categories, 16 products, 2 demo orders</td></tr>
+</table>
+
+<h3>2.1 Main user journeys</h3>
+<ol>
+  <li><strong>Discover:</strong> home page → featured products / categories → product listing → search, filter, sort, paginate → product details.</li>
+  <li><strong>Buy as guest:</strong> add to cart → update quantity → remove item → cart totals → sign in to checkout.</li>
+  <li><strong>Account:</strong> register → login → guest cart merge → dashboard → profile update → logout.</li>
+  <li><strong>Checkout:</strong> customer and address form → validation → order summary → place demo order → confirmation → order history.</li>
+</ol>
+
+<h2>3. Test Environment &amp; Configuration</h2>
+<table>
+  <tr><th style="width:26%">Component</th><th>Value</th></tr>
+  <tr><td>Operating system</td><td>Windows (64-bit), PowerShell 5.1</td></tr>
+  <tr><td>.NET SDK</td><td>10.0.402</td></tr>
+  <tr><td>Target framework</td><td>net10.0</td></tr>
+  <tr><td>EF Core / provider</td><td>Microsoft.EntityFrameworkCore.Sqlite 10.0.14</td></tr>
+  <tr><td>Hosting environment</td><td>Development (static web assets enabled)</td></tr>
+  <tr><td>Application URL</td><td><code>http://localhost:5080</code></td></tr>
+  <tr><td>Database file</td><td><code>src/ShoppingEra.Web/App_Data/shoppingera.db</code></td></tr>
+  <tr><td>Browsers used</td><td>Google Chrome / Microsoft Edge (latest stable)</td></tr>
+  <tr><td>Automation</td><td>PowerShell 5.1 + <code>Invoke-WebRequest</code> smoke suite</td></tr>
+  <tr><td>Recommended UI automation</td><td>Selenium WebDriver (C#) + NUnit; stable element IDs are listed in Appendix B</td></tr>
+  <tr><td>Test script</td><td><code>scripts/smoke-test.ps1</code></td></tr>
+  <tr><td>Latest output</td><td><code>docs/smoke-test-output.txt</code></td></tr>
+</table>
+
+<h3>3.1 Build and run commands</h3>
+<pre># From the repository root
+dotnet build ShoppingEra.slnx
+
+# Run the application
+$env:ASPNETCORE_ENVIRONMENT='Development'
+dotnet run --project src\ShoppingEra.Web --no-launch-profile --urls http://localhost:5080
+
+# Run the automated smoke suite (application must already be running)
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\smoke-test.ps1</pre>
+<p class="small muted">
+  The database is created automatically on first run. Delete
+  <code>src/ShoppingEra.Web/App_Data/shoppingera.db</code> and restart the app to recreate and reseed it.
+</p>
+
+<h2>4. Test Scope</h2>
+<table>
+  <tr><th style="width:50%">In scope</th><th>Out of scope</th></tr>
+  <tr>
+    <td>
+      <ul>
+        <li>Public storefront: home, navigation, categories, featured/new products</li>
+        <li>Product listing: search, category filter, sorting, pagination</li>
+        <li>Product details and add-to-cart</li>
+        <li>Guest cart: add, update, remove, clear, totals, free-shipping threshold</li>
+        <li>Registration, login, logout, validation, session protection</li>
+        <li>Checkout: customer/address validation, summary, demo order, confirmation</li>
+        <li>Dashboard: summary, recent orders, order history, order detail, profile update</li>
+        <li>Security basics: anti-forgery, password hashing, cookie flags, ownership checks, output encoding</li>
+        <li>Error pages, responsive layout, accessibility basics</li>
+        <li>The one intentional cart-total defect</li>
+      </ul>
+    </td>
+    <td>
+      <ul>
+        <li>Real payment gateway (demo checkout only)</li>
+        <li>Real shipping carrier integration and tracking</li>
+        <li>Transactional email / SMS delivery</li>
+        <li>Admin back office, inventory management, refunds</li>
+        <li>Load, stress and penetration testing</li>
+        <li>Cross-browser matrix beyond Chrome/Edge</li>
+        <li>Production deployment, HTTPS certificate and CDN setup</li>
+        <li>Database migrations (schema is created with <code>EnsureCreated</code>)</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<h2>5. Test Approach, Entry/Exit Criteria &amp; Severity</h2>
+<h3>5.1 Approach</h3>
+<ul>
+  <li><strong>Automated smoke suite:</strong> 57 HTTP-level checks covering the main journeys, validation, security and the intentional defect.</li>
+  <li><strong>Manual / exploratory testing:</strong> visual layout, responsive behaviour, keyboard navigation, form usability and cross-page consistency.</li>
+  <li><strong>Code review:</strong> authorization checks, password hashing, anti-forgery, ownership filters and output encoding.</li>
+  <li><strong>Traceability:</strong> each requirement maps to at least one test case (Section 10).</li>
+</ul>
+
+<h3>5.2 Entry and exit criteria</h3>
+<table>
+  <tr><th style="width:24%">Criterion</th><th>Definition</th><th style="width:16%">Status</th></tr>
+  <tr><td>Entry — build</td><td>Solution builds with zero errors</td><td class="pass">Met</td></tr>
+  <tr><td>Entry — environment</td><td>App running, database seeded, demo account available</td><td class="pass">Met</td></tr>
+  <tr><td>Exit — critical paths</td><td>All critical user journeys pass</td><td class="pass">Met</td></tr>
+  <tr><td>Exit — automation</td><td>All automated smoke checks pass</td><td class="pass">57/57</td></tr>
+  <tr><td>Exit — defects</td><td>No open defects except the approved intentional defect</td><td class="warn">1 known defect</td></tr>
+  <tr><td>Exit — documentation</td><td>Test report, defect note and run instructions complete</td><td class="pass">Met</td></tr>
+</table>
+
+<h3>5.3 Severity and priority definitions</h3>
+<table>
+  <tr><th style="width:14%">Level</th><th>Definition</th></tr>
+  <tr><td>Critical</td><td>Data loss, security breach, checkout/payment completely blocked, or application unavailable.</td></tr>
+  <tr><td>High</td><td>Major feature broken or incorrect financial total; no acceptable workaround.</td></tr>
+  <tr><td>Medium</td><td>Feature partially broken or confusing; workaround exists.</td></tr>
+  <tr><td>Low</td><td>Cosmetic, copy, minor layout or non-blocking usability issue.</td></tr>
+</table>
+
+<h2>6. Test Data</h2>
+<table>
+  <tr><th style="width:24%">Data</th><th>Value / notes</th></tr>
+  <tr><td>Demo user</td><td><code>demo@shoppingera.com</code> / <code>Demo@123</code> — name “Alex Morgan”; seeded orders and profile.</td></tr>
+  <tr><td>Registration test user</td><td>Generated per run: <code>qa.&lt;timestamp&gt;@shoppingera.test</code> / <code>QaTest@123</code>; name “QA Tester”.</td></tr>
+  <tr><td>Product used for cart tests</td><td>Aurora Wireless Headphones (ID 1) — $189.00; free shipping unlocked.</td></tr>
+  <tr><td>Low-price product</td><td>Terra Ceramic Planter (ID 12) — $39.00; used to verify paid shipping.</td></tr>
+  <tr><td>Most expensive product</td><td>Voyager Mirrorless Camera (ID 16) — $749.00; used for descending sort.</td></tr>
+  <tr><td>Checkout address</td><td>Alex Morgan, +1 555 014 2200, 18 Maple Street, Apt 4B, Portland, Oregon 97205, United States.</td></tr>
+  <tr><td>Cart seed values</td><td>Quantity 1 → line total $189.00; quantity 2 → expected $378.00 (actual cart display $189.00 due to the intentional defect).</td></tr>
+  <tr><td>Order numbers</td><td>Seeded: <code>SE-2026-1042</code>, <code>SE-2026-1078</code>; new orders use <code>SE-yyyyMMdd-####</code>.</td></tr>
+  <tr><td>Reset test data</td><td>Delete the SQLite file and restart the app; seed data is recreated automatically.</td></tr>
+</table>
+
+</body>
+</html>

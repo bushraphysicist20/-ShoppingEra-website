@@ -1,0 +1,64 @@
+
+# Build output
+bin/
+obj/
+.vs/
+[Bb]uild/
+
+# Private data and database
+private/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+
+# Published application
+publish/
+ShoppingEra-publish/
+ShoppingEra-publish.zip
+
+# Archived files
+archive/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# IDE files
+.vscode/
+
+# Build output
+bin/
+obj/
+.vs/
+[Bb]uild/
+
+# Private data and database
+private/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+
+# Published application
+publish/
+ShoppingEra-publish/
+ShoppingEra-publish.zip
+
+# Archived files
+archive/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# IDE files
+.vscode/
